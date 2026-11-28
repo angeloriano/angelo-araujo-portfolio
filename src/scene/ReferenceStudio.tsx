@@ -18,6 +18,8 @@ interface ReferenceStudioProps {
   onSelectFocus: (focusId: SceneFocusId) => void;
   wireframe: boolean;
   themeMode: 'light' | 'graphite';
+  isMusicPlaying: boolean;
+  onToggleAudio: () => void;
   isMobile: boolean;
   reducedMotion: boolean;
 }
@@ -260,6 +262,8 @@ export function ReferenceStudio({
   onSelectFocus,
   wireframe,
   themeMode,
+  isMusicPlaying,
+  onToggleAudio,
   isMobile,
   reducedMotion,
 }: ReferenceStudioProps) {
@@ -331,6 +335,9 @@ export function ReferenceStudio({
   const penguinWingsRef = useRef<{ left: THREE.Mesh; right: THREE.Mesh } | null>(null);
   const penguinHopping = useRef(false);
   const heartMeshRef = useRef<THREE.Mesh | null>(null);
+  const notesMeshRef = useRef<THREE.Mesh | null>(null);
+  const isMusicPlayingRef = useRef(isMusicPlaying);
+  isMusicPlayingRef.current = isMusicPlaying;
 
   const actionsRef = useRef<{
     idle?: THREE.AnimationAction;
@@ -374,7 +381,7 @@ export function ReferenceStudio({
     () => ({
       uTexture: { value: textures.icons },
       uTime: { value: 0 },
-      uOpacity: { value: 1 },
+      uOpacity: { value: 0 },
     }),
     [textures.icons]
   );
@@ -542,11 +549,13 @@ export function ReferenceStudio({
           })
         );
         nMesh.renderOrder = -1;
+        nMesh.visible = false;
         nMesh.position.set(
           musicObj.position.x - 0.4,
           musicObj.position.y + 0.4,
           musicObj.position.z + 0.2
         );
+        notesMeshRef.current = nMesh;
       }
     }
 
@@ -846,8 +855,18 @@ export function ReferenceStudio({
       faceUniforms.uFrame.value = FACE_FRAMES[`default-${idx}`];
     }
 
-    // Update floating music/idea notes
-    if (!reducedMotion) {
+    // Update floating music notes synced with actual speaker playback
+    const targetNotesOpacity = isMusicPlayingRef.current ? 1 : 0;
+    const opacitySpeed = targetNotesOpacity === 1 ? 0.04 : 0.12;
+    notesUniforms.uOpacity.value = THREE.MathUtils.lerp(
+      notesUniforms.uOpacity.value,
+      targetNotesOpacity,
+      opacitySpeed
+    );
+    if (notesMeshRef.current) {
+      notesMeshRef.current.visible = notesUniforms.uOpacity.value > 0.01;
+    }
+    if (!reducedMotion && notesUniforms.uOpacity.value > 0.01) {
       notesUniforms.uTime.value += dt;
     }
 
@@ -886,7 +905,11 @@ export function ReferenceStudio({
       onSelectFocus('psychoanalysis');
       return;
     }
-    if (name === 'music' || name === 'frame') {
+    if (name === 'music') {
+      onToggleAudio();
+      return;
+    }
+    if (name === 'frame') {
       onSelectFocus('technology');
     }
   };

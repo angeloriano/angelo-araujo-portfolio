@@ -7,6 +7,8 @@ import {
   Grid,
   RotateCcw,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   CAMERA_PRESETS,
@@ -20,10 +22,12 @@ interface HeroSectionProps {
   wireframe: boolean;
   use3D: boolean;
   themeMode: 'light' | 'graphite';
+  isMusicPlaying: boolean;
   reducedMotion: boolean;
   onSelectFocus: (focusId: SceneFocusId) => void;
   onNavigateSection: (sectionId: NavSectionId) => void;
   onToggleWireframe: () => void;
+  onToggleAudio: () => void;
 }
 
 export function HeroSection({
@@ -31,10 +35,12 @@ export function HeroSection({
   wireframe,
   use3D,
   themeMode,
+  isMusicPlaying,
   reducedMotion,
   onSelectFocus,
   onNavigateSection,
   onToggleWireframe,
+  onToggleAudio,
 }: HeroSectionProps) {
   const heroCopyRef = useRef<HTMLDivElement>(null);
   const isLight = themeMode === 'light';
@@ -219,13 +225,32 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Bottom Clean Centered Mouse Scroll Cue (99% reference parity, leaving rug clean) */}
-      <footer className="pointer-events-auto relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-center px-5 pb-6 sm:px-8 lg:px-12">
+      {/* Bottom Controls: Audio pill left, Scroll cue center, Wireframe right */}
+      <footer className="pointer-events-auto relative z-20 mx-auto grid w-full max-w-[1440px] grid-cols-3 items-end px-4 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="justify-self-start">
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            aria-pressed={isMusicPlaying}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold shadow-sm transition-colors ${
+              isMusicPlaying
+                ? 'bg-[#C95B00] text-white hover:bg-[#B04F00]'
+                : isLight
+                  ? 'border border-[#1A1918]/15 bg-[#FAF7F2]/95 text-[#1A1918] hover:bg-[#EFE8DC]'
+                  : 'border border-white/20 bg-[#1B202C]/90 text-[#F3F1EC] hover:border-white/40'
+            }`}
+          >
+            {isMusicPlaying ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            <span className="sm:hidden">{isMusicPlaying ? 'Som' : 'Música'}</span>
+            <span className="hidden sm:inline">{isMusicPlaying ? 'Música ativa' : 'Ouvir música'}</span>
+          </button>
+        </div>
+
         <button
           type="button"
           onClick={() => onNavigateSection('sobre')}
           aria-label="Rolar para trajetória"
-          className={`flex flex-col items-center gap-0.5 transition-opacity hover:opacity-70 ${
+          className={`flex flex-col items-center gap-0.5 justify-self-center transition-opacity hover:opacity-70 ${
             isLight ? 'text-[#2B2927]' : 'text-[#F4F2ED]'
           }`}
         >
@@ -244,22 +269,24 @@ export function HeroSection({
         </button>
 
         {/* Discreet Wireframe Inspection Toggle on far bottom-right */}
-        {use3D && (
-          <button
-            type="button"
-            onClick={onToggleWireframe}
-            className={`absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors sm:right-8 lg:right-12 ${
-              wireframe
-                ? 'bg-[#233E73] text-white'
-                : isLight
-                  ? 'bg-[#E9DED0]/85 text-[#2B2927] hover:bg-[#E9DED0]'
-                  : 'border border-white/15 bg-[#171C27]/80 text-[#A1A7B4] hover:text-white'
-            }`}
-          >
-            <Grid className="h-3 w-3" />
-            <span>{wireframe ? 'Sólido' : 'Wireframe'}</span>
-          </button>
-        )}
+        <div className="justify-self-end">
+          {use3D && (
+            <button
+              type="button"
+              onClick={onToggleWireframe}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                wireframe
+                  ? 'bg-[#1D3557] text-white'
+                  : isLight
+                    ? 'border border-[#1A1918]/15 bg-[#FAF7F2]/90 text-[#1A1918] hover:bg-[#EFE8DC]'
+                    : 'border border-white/20 bg-[#1B202C]/85 text-[#E5E7EB] hover:text-white'
+              }`}
+            >
+              <Grid className="h-3.5 w-3.5" />
+              <span>{wireframe ? 'Sólido' : 'Wireframe'}</span>
+            </button>
+          )}
+        </div>
       </footer>
     </div>
   );

@@ -13,6 +13,7 @@ import { PsychoanalysisSection } from '@/components/sections/PsychoanalysisSecti
 import { TechnologySection } from '@/components/sections/TechnologySection';
 import { type NavItem, type NavSectionId, type SceneFocusId } from '@/data/siteContent';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
+import { useStudioAudio } from '@/hooks/useStudioAudio';
 import { SceneFallback } from '@/scene/SceneFallback';
 import { StudioScene } from '@/scene/StudioScene';
 
@@ -20,6 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const capabilities = useDeviceCapabilities();
+  const studioAudio = useStudioAudio();
   const rootRef = useRef<HTMLDivElement>(null);
 
   const [activeFocus, setActiveFocus] = useState<SceneFocusId>('overview');
@@ -136,10 +138,12 @@ export function App() {
         use3D={use3D}
         canUse3D={canUse3D}
         themeMode={themeMode}
+        isMusicPlaying={studioAudio.isPlaying}
         onToggle3D={() => setPrefer3D((prev) => !prev)}
         onToggleTheme={() =>
           setThemeMode((prev) => (prev === 'light' ? 'graphite' : 'light'))
         }
+        onToggleAudio={studioAudio.toggleAudio}
       />
 
       {/* HERO — Interactive 3D Blender Studio */}
@@ -150,6 +154,8 @@ export function App() {
             onSelectFocus={setActiveFocus}
             wireframe={wireframe}
             themeMode={themeMode}
+            isMusicPlaying={studioAudio.isPlaying}
+            onToggleAudio={studioAudio.toggleAudio}
             capabilities={capabilities}
             onReady={() => setSceneReady(true)}
             onErrorFallback={() => {
@@ -172,10 +178,12 @@ export function App() {
           wireframe={wireframe}
           use3D={use3D}
           themeMode={themeMode}
+          isMusicPlaying={studioAudio.isPlaying}
           reducedMotion={capabilities.prefersReducedMotion}
           onSelectFocus={setActiveFocus}
           onNavigateSection={scrollToSection}
           onToggleWireframe={() => setWireframe((prev) => !prev)}
+          onToggleAudio={studioAudio.toggleAudio}
         />
       </section>
 

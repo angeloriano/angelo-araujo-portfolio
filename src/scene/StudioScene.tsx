@@ -11,6 +11,8 @@ interface StudioSceneProps {
   onSelectFocus: (focusId: SceneFocusId) => void;
   wireframe: boolean;
   themeMode: 'light' | 'graphite';
+  isMusicPlaying: boolean;
+  onToggleAudio: () => void;
   capabilities: DeviceCapabilities;
   onReady: () => void;
   onErrorFallback: () => void;
@@ -44,6 +46,8 @@ export function StudioScene({
   onSelectFocus,
   wireframe,
   themeMode,
+  isMusicPlaying,
+  onToggleAudio,
   capabilities,
   onReady,
   onErrorFallback,
@@ -81,6 +85,8 @@ export function StudioScene({
               onSelectFocus={onSelectFocus}
               wireframe={wireframe}
               themeMode={themeMode}
+              isMusicPlaying={isMusicPlaying}
+              onToggleAudio={onToggleAudio}
               isMobile={capabilities.isMobile}
               reducedMotion={capabilities.prefersReducedMotion}
             />

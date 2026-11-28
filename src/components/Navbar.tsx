@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Box, Layers, Menu, Moon, Sun, X } from 'lucide-react';
+import { Box, Layers, Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_IDENTITY, type NavItem, type NavSectionId } from '@/data/siteContent';
 
 interface NavbarProps {
@@ -8,8 +8,10 @@ interface NavbarProps {
   use3D: boolean;
   canUse3D: boolean;
   themeMode: 'light' | 'graphite';
+  isMusicPlaying: boolean;
   onToggle3D: () => void;
   onToggleTheme: () => void;
+  onToggleAudio: () => void;
 }
 
 export function Navbar({
@@ -18,8 +20,10 @@ export function Navbar({
   use3D,
   canUse3D,
   themeMode,
+  isMusicPlaying,
   onToggle3D,
   onToggleTheme,
+  onToggleAudio,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -103,6 +107,23 @@ export function Navbar({
             className="hidden rounded-full bg-[#C95B00] px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-sm transition-all hover:bg-[#B04F00] active:scale-[0.98] sm:inline-flex"
           >
             Vamos conversar
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            title={isMusicPlaying ? 'Pausar música do estúdio (M)' : 'Tocar música do estúdio (M)'}
+            aria-label={isMusicPlaying ? 'Pausar música do estúdio' : 'Tocar música do estúdio'}
+            aria-pressed={isMusicPlaying}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition-colors ${
+              isMusicPlaying
+                ? 'bg-[#C95B00] text-white hover:bg-[#B04F00]'
+                : isLight
+                  ? 'bg-[#FAF7F2] text-[#1A1918] border border-[#1A1918]/15 hover:bg-[#EFE8DC]'
+                  : 'border border-white/20 bg-[#1B202C] text-[#F3F1EC] hover:border-white/40'
+            }`}
+          >
+            {isMusicPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </button>
 
           <button
