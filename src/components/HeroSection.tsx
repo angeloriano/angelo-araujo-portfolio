@@ -89,28 +89,28 @@ export function HeroSection({
         >
           {isFocusedZone ? (
             <div
-              className={`rounded-3xl p-6 shadow-2xl ${
+              className={`rounded-3xl p-6 sm:p-7 shadow-2xl ${
                 isLight
-                  ? 'studio-glass-light text-[#2B2927]'
-                  : 'studio-glass text-[#F4F2ED]'
+                  ? 'studio-glass-light text-[#1A1918]'
+                  : 'studio-glass text-[#F3F1EC]'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#233E73] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
-                  <Sparkles className="h-3 w-3 text-[#FF8800]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D3557] px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-white">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FDBA74]" />
                   {activePreset.subtitle}
                 </span>
 
                 <button
                   type="button"
                   onClick={() => onSelectFocus('overview')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
                     isLight
-                      ? 'bg-[#2B2927]/[0.06] text-[#2B2927] hover:bg-[#2B2927]/10'
-                      : 'bg-white/10 text-white hover:bg-white/15'
+                      ? 'bg-[#1A1918]/[0.08] text-[#1A1918] hover:bg-[#1A1918]/[0.14]'
+                      : 'bg-white/15 text-white hover:bg-white/25'
                   }`}
                 >
-                  <RotateCcw className="h-3 w-3" />
+                  <RotateCcw className="h-3.5 w-3.5" />
                   Voltar
                 </button>
               </div>
@@ -120,21 +120,21 @@ export function HeroSection({
               </h2>
 
               <p
-                className={`mt-3 text-sm leading-relaxed sm:text-[15px] ${
-                  isLight ? 'text-[#5E5851]' : 'text-[#A1A7B4]'
+                className={`mt-3 text-base leading-[1.7] sm:text-[17px] ${
+                  isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
                 }`}
               >
                 {activePreset.description}
               </p>
 
               <ul
-                className={`mt-5 space-y-2 border-t pt-4 ${
-                  isLight ? 'border-[#2B2927]/10' : 'border-white/10'
+                className={`mt-5 space-y-2.5 border-t pt-4 ${
+                  isLight ? 'border-[#1A1918]/15' : 'border-white/15'
                 }`}
               >
                 {activePreset.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF8800]" />
+                  <li key={item} className="flex items-center gap-2.5 text-[15px] font-medium sm:text-base">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#C95B00]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -148,18 +148,18 @@ export function HeroSection({
                       focusToSection[activeFocus as Exclude<SceneFocusId, 'overview'>]
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF8800] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#EA7A00]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#C95B00] px-5 py-3 text-sm font-bold tracking-wide text-white transition-all hover:bg-[#B04F00]"
                 >
                   <span>Explorar seção completa</span>
-                  <ArrowDown className="h-3.5 w-3.5" />
+                  <ArrowDown className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigateSection('projetos')}
-                  className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-full border-2 px-5 py-3 text-sm font-bold tracking-wide transition-colors ${
                     isLight
-                      ? 'border-[#2B2927]/20 text-[#2B2927] hover:bg-[#2B2927]/5'
-                      : 'border-white/20 text-white hover:bg-white/10'
+                      ? 'border-[#1A1918]/30 text-[#1A1918] hover:bg-[#1A1918]/[0.06]'
+                      : 'border-white/30 text-white hover:bg-white/10'
                   }`}
                 >
                   <span>Ver projetos</span>
@@ -185,30 +185,30 @@ export function HeroSection({
               </div>
 
               <p
-                className={`hero-reveal max-w-sm text-balance text-[13px] leading-relaxed sm:text-[15px] ${
-                  isLight ? 'text-[#5E5851]' : 'text-[#A1A7B4]'
+                className={`hero-reveal max-w-md text-balance text-[15px] font-medium leading-[1.68] sm:text-[17px] ${
+                  isLight ? 'text-[#2B2927]' : 'text-[#E5E7EB]'
                 }`}
               >
                 “{SITE_IDENTITY.heroQuote}”
               </p>
 
-              <div className="hero-reveal flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
+              <div className="hero-reveal flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onNavigateSection('sobre')}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#FF8800] px-5 py-2.5 font-display text-[11px] font-extrabold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#EA7A00] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-xs"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#C95B00] px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#B04F00] active:scale-[0.98] sm:text-[13px]"
                 >
                   <span>{SITE_IDENTITY.ctaPrimary}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigateSection('projetos')}
-                  className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 font-display text-[11px] font-extrabold uppercase tracking-wider transition-all sm:px-6 sm:py-3 sm:text-xs ${
+                  className={`inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider transition-all sm:text-[13px] ${
                     isLight
-                      ? 'border-[#2B2927]/20 bg-white/65 text-[#2B2927] hover:border-[#2B2927]/40 hover:bg-white'
-                      : 'border-white/20 bg-white/[0.05] text-[#F4F2ED] hover:border-white/35 hover:bg-white/10'
+                      ? 'border-[#1D3557]/30 bg-white/85 text-[#1A1918] hover:border-[#1D3557] hover:bg-white'
+                      : 'border-white/30 bg-[#1B202C] text-[#F3F1EC] hover:border-white/55 hover:bg-[#232A39]'
                   }`}
                 >
                   <span>{SITE_IDENTITY.ctaSecondary}</span>

@@ -124,8 +124,8 @@ export function App() {
       ref={rootRef}
       className={`relative min-h-[100dvh] w-full transition-colors duration-500 ${
         themeMode === 'light'
-          ? 'bg-[#F5EFE6] text-[#2B2927]'
-          : 'bg-[#121620] text-[#F4F2ED]'
+          ? 'bg-[#F5EFE6] text-[#1A1918]'
+          : 'bg-[#14171F] text-[#F3F1EC]'
       }`}
     >
       <LoadingScreen isReady={use3D ? sceneReady : true} themeMode={themeMode} />

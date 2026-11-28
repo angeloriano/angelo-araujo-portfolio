@@ -1,136 +1,170 @@
-import { Compass, Cpu, HeartHandshake, Sigma } from 'lucide-react';
+import { Compass, HeartHandshake, Sparkles } from 'lucide-react';
 import { SITE_IDENTITY } from '@/data/siteContent';
 
-interface SectionProps {
+interface AboutSectionProps {
   themeMode: 'light' | 'graphite';
 }
 
-const CONNECTION_NODES = [
+const SYNTHESIS_PILLARS = [
   {
-    icon: Sigma,
-    eyebrow: '01 • Rigor & Clareza',
-    title: 'Matemática e Educação',
-    text: 'Mais de 20 anos traduzindo abstrações matemáticas em raciocínio acessível, atividades criativas e aprendizagem significativa.',
+    icon: Compass,
+    title: 'Educação & Matemática',
+    description:
+      'Mais de duas décadas em sala de aula transformando raciocínio abstrato em clareza, lógica e confiança para estudantes.',
   },
   {
     icon: HeartHandshake,
-    eyebrow: '02 • Escuta & Sentido',
-    title: 'Psicanálise e Comportamento',
-    text: 'Compreender emoções, vínculos e a forma singular como cada pessoa pensa, hesita, descobre e aprende.',
+    title: 'Psicanálise & Escuta',
+    description:
+      'Formação e estudo contínuo do comportamento humano, das emoções e das relações que atravessam qualquer processo de aprendizagem.',
   },
   {
-    icon: Cpu,
-    eyebrow: '03 • Construção & Futuro',
-    title: 'Tecnologia e IA',
-    text: 'Transformar hipóteses pedagógicas e ideias práticas em aplicativos, jogos, sistemas digitais e automações reais.',
+    icon: Sparkles,
+    title: 'Tecnologia & IA',
+    description:
+      'Pesquisa aplicada e criação de aplicativos, jogos educacionais, sites e soluções digitais que ampliam a capacidade humana.',
   },
 ];
 
-export function AboutSection({ themeMode }: SectionProps) {
+export function AboutSection({ themeMode }: AboutSectionProps) {
   const isLight = themeMode === 'light';
 
   return (
     <section
       id="sobre"
-      className={`relative overflow-hidden rounded-b-[2.5rem] py-20 sm:rounded-b-[3.5rem] sm:py-28 ${
+      aria-labelledby="about-heading"
+      className={`relative border-t px-6 py-24 transition-colors duration-500 sm:px-10 lg:px-16 lg:py-28 ${
         isLight
-          ? 'bg-[#132447] text-[#F4F2ED]'
-          : 'border-y border-white/10 bg-[#151B28] text-[#F4F2ED]'
+          ? 'border-[#E5DDD0] bg-[#FFFFFF] text-[#1A1918]'
+          : 'border-white/10 bg-[#1C212C] text-[#F3F1EC]'
       }`}
     >
-      {/* Subtle Architectural Grid Accent */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #38BDF8 1px, transparent 1px), linear-gradient(to bottom, #38BDF8 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-      />
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Narrative Column */}
+          <div className="lg:col-span-7" data-reveal>
+            <span
+              className={`inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-bold tracking-wide ${
+                isLight
+                  ? 'bg-[#1D3557] text-white'
+                  : 'bg-[#F59E0B] text-[#14171F]'
+              }`}
+            >
+              Sobre mim
+            </span>
 
-      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Editorial Left Column */}
-          <div className="lg:col-span-5" data-reveal>
-            <div className="inline-block -rotate-2 bg-[#FF8800] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white shadow-sm">
-              SOBRE MIM
-            </div>
-
-            <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">
-              Três frentes diferentes, um mesmo propósito humano.
+            <h2
+              id="about-heading"
+              className="mt-5 font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl"
+            >
+              Uma trajetória guiada por três perguntas que se completam.
             </h2>
 
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            <div
+              className={`mt-7 max-w-[65ch] space-y-5 text-base leading-[1.75] sm:text-[17px] ${
+                isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
+              }`}
+            >
               <p>
-                Minha trajetória não foi construída como uma soma de atividades isoladas, mas como um
-                diálogo contínuo entre compreender pessoas, organizar conhecimento e criar ferramentas
-                que ampliem possibilidades.
+                Ao longo de mais de 20 anos como professor de Matemática, aprendi que ensinar vai
+                muito além de demonstrar fórmulas no quadro. Cada estudante traz uma história, um
+                ritmo cognitivo e uma relação própria com o erro, a dúvida e a descoberta.
               </p>
               <p>
-                Ao longo de mais de duas décadas como professor de Matemática, aprendi que ensinar
-                exige tanto estrutura lógica quanto sensibilidade para perceber o que acontece além do
-                caderno. A aproximação com a Psicanálise aprofundou essa escuta sobre emoções,
-                vínculos e processos humanos.
+                Essa percepção me levou à Psicanálise e ao estudo do comportamento humano:
+                compreender o que motiva, bloqueia ou desperta a curiosidade das pessoas tornou-se
+                tão essencial quanto o rigor lógico da Matemática.
               </p>
               <p>
-                Hoje, meu estudo em Inteligência Artificial e desenvolvimento digital leva essa
-                experiência para novos formatos: aplicativos, plataformas, automações e jogos
-                educacionais desenhados com intenção clara.
+                Hoje, uno essa base à tecnologia e à Inteligência Artificial — criando aplicativos,
+                sistemas, sites e jogos educacionais que traduzem conhecimento complexo em
+                experiências acessíveis, humanas e significativas.
               </p>
             </div>
 
-            <div className="mt-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-              <Compass className="h-5 w-5 shrink-0 text-[#FF8800]" />
-              <p className="text-xs leading-relaxed text-[#E2E8F0]">
+            <blockquote
+              className={`mt-8 rounded-2xl border-l-4 p-6 ${
+                isLight
+                  ? 'border-[#C95B00] bg-[#FAF7F2] text-[#1A1918]'
+                  : 'border-[#F59E0B] bg-[#14171F] text-[#F3F1EC]'
+              }`}
+            >
+              <p className="font-display text-lg font-bold leading-relaxed sm:text-xl">
                 “{SITE_IDENTITY.positioning}”
               </p>
-            </div>
+            </blockquote>
           </div>
 
-          {/* Right Column: Integrated Connection Architecture */}
-          <div className="space-y-4 lg:col-span-7" data-reveal>
-            <div className="rounded-3xl border border-[#38BDF8]/25 bg-[#0D1933]/80 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8]">
-                  Arquitetura da Trajetória
-                </span>
-                <span className="font-mono text-[11px] text-white/60">
-                  Educação ↔ Comportamento ↔ Tecnologia
-                </span>
-              </div>
+          {/* Connection Card Column */}
+          <div className="lg:col-span-5" data-reveal>
+            <div
+              className={`rounded-3xl border p-7 sm:p-8 ${
+                isLight
+                  ? 'border-[#DDD4C5] bg-[#FAF7F2]'
+                  : 'border-white/15 bg-[#14171F]'
+              }`}
+            >
+              <p
+                className={`text-sm font-bold uppercase tracking-[0.08em] ${
+                  isLight ? 'text-[#1D3557]' : 'text-[#FDBA74]'
+                }`}
+              >
+                Como essas áreas se conectam
+              </p>
 
-              <div className="mt-6 grid gap-4">
-                {CONNECTION_NODES.map((node, index) => {
-                  const Icon = node.icon;
+              <div className="mt-6 space-y-6">
+                {SYNTHESIS_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
                   return (
                     <div
-                      key={node.title}
-                      className="group relative flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-[#FF8800]/50 hover:bg-white/[0.06] sm:flex-row sm:items-start sm:gap-5"
+                      key={pillar.title}
+                      className={`flex items-start gap-4 border-b pb-5 last:border-b-0 last:pb-0 ${
+                        isLight ? 'border-[#E5DDD0]' : 'border-white/10'
+                      }`}
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8800]/15 text-[#FF8800]">
+                      <div
+                        className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                          isLight
+                            ? 'bg-[#C95B00]/12 text-[#A64800]'
+                            : 'bg-[#F59E0B]/15 text-[#FDBA74]'
+                        }`}
+                      >
                         <Icon className="h-5 w-5" />
                       </div>
-                      <div className="flex-1">
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-[#38BDF8]">
-                          {node.eyebrow}
-                        </div>
-                        <h3 className="mt-1 font-display text-lg font-bold text-white">
-                          {node.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">
-                          {node.text}
+                      <div>
+                        <h3 className="font-display text-lg font-bold">{pillar.title}</h3>
+                        <p
+                          className={`mt-1.5 text-[15px] leading-[1.7] sm:text-base ${
+                            isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
+                          }`}
+                        >
+                          {pillar.description}
                         </p>
                       </div>
-                      {index < CONNECTION_NODES.length - 1 && (
-                        <div
-                          aria-hidden="true"
-                          className="hidden h-4 w-px bg-gradient-to-b from-[#38BDF8]/60 to-transparent sm:hidden"
-                        />
-                      )}
                     </div>
                   );
                 })}
+              </div>
+
+              <div
+                className={`mt-7 grid grid-cols-2 gap-4 rounded-2xl p-5 ${
+                  isLight
+                    ? 'bg-[#1D3557] text-white'
+                    : 'bg-[#232A38] text-[#F3F1EC]'
+                }`}
+              >
+                <div>
+                  <p className="font-display text-3xl font-black text-[#FDBA74]">+20 anos</p>
+                  <p className="mt-1 text-sm font-medium text-[#E2E8F0]">
+                    Ensinando Matemática e formando alunos
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-3xl font-black text-white">3 eixos</p>
+                  <p className="mt-1 text-sm font-medium text-[#E2E8F0]">
+                    Educação, Psicanálise e Tecnologia
+                  </p>
+                </div>
               </div>
             </div>
           </div>

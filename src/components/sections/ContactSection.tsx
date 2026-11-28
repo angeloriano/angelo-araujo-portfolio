@@ -2,106 +2,141 @@ import { useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
-  Check,
-  Copy,
   Instagram,
   Linkedin,
   Mail,
   MessageCircle,
+  Settings2,
   X,
 } from 'lucide-react';
-import { CONTACT_CHANNELS, SITE_IDENTITY, type ContactChannel } from '@/data/siteContent';
+import { CONTACT_CHANNELS, ContactChannel, SITE_IDENTITY } from '@/data/siteContent';
 
-interface SectionProps {
+interface ContactSectionProps {
   themeMode: 'light' | 'graphite';
   onScrollTop: () => void;
 }
 
-const CHANNEL_ICONS = {
-  whatsapp: MessageCircle,
-  email: Mail,
-  instagram: Instagram,
-  linkedin: Linkedin,
-} as const;
+function ChannelIcon({ id }: { id: ContactChannel['id'] }) {
+  switch (id) {
+    case 'whatsapp':
+      return <MessageCircle className="h-6 w-6" />;
+    case 'email':
+      return <Mail className="h-6 w-6" />;
+    case 'instagram':
+      return <Instagram className="h-6 w-6" />;
+    case 'linkedin':
+      return <Linkedin className="h-6 w-6" />;
+  }
+}
 
-export function ContactSection({ themeMode, onScrollTop }: SectionProps) {
-  const [selectedUnconfigured, setSelectedUnconfigured] = useState<ContactChannel | null>(null);
-  const [copiedNote, setCopiedNote] = useState(false);
+export function ContactSection({ themeMode, onScrollTop }: ContactSectionProps) {
   const isLight = themeMode === 'light';
-
-  const handleCopyBrief = async () => {
-    const template =
-      'Olá, Ângelo! Vi seu portfólio e gostaria de conversar sobre um projeto envolvendo educação, comportamento humano ou Inteligência Artificial.';
-    try {
-      await navigator.clipboard.writeText(template);
-      setCopiedNote(true);
-      setTimeout(() => setCopiedNote(false), 2500);
-    } catch {
-      setCopiedNote(false);
-    }
-  };
+  const [unconfiguredChannel, setUnconfiguredChannel] = useState<ContactChannel | null>(null);
 
   return (
     <footer
       id="contato"
-      className={`relative py-20 sm:py-28 ${
-        isLight ? 'bg-[#EBE0D2] text-[#2B2927]' : 'border-t border-white/10 bg-[#0B0D12] text-[#F4F2ED]'
+      aria-labelledby="contact-heading"
+      className={`relative border-t px-6 pb-14 pt-24 transition-colors duration-500 sm:px-10 lg:px-16 lg:pt-28 ${
+        isLight
+          ? 'border-[#E5DDD0] bg-[#F3EEE5] text-[#1A1918]'
+          : 'border-white/10 bg-[#1C212C] text-[#F3F1EC]'
       }`}
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center" data-reveal>
-          <div className="inline-block -rotate-2 bg-[#233E73] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-            CONTATO
-          </div>
+      <div className="mx-auto max-w-6xl">
+        {/* Final Call to Action */}
+        <div className="max-w-3xl" data-reveal>
+          <span
+            className={`inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-bold tracking-wide ${
+              isLight ? 'bg-[#C95B00] text-white' : 'bg-[#F59E0B] text-[#14171F]'
+            }`}
+          >
+            Contato
+          </span>
 
-          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+          <h2
+            id="contact-heading"
+            className="mt-5 font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl"
+          >
             Vamos transformar ideias em projetos?
           </h2>
 
           <p
-            className={`mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${
-              isLight ? 'text-[#5E5851]' : 'text-[#A1A7B4]'
+            className={`mt-4 max-w-[65ch] text-base leading-[1.75] sm:text-[17px] ${
+              isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
             }`}
           >
-            Aberto a diálogos sobre educação, jogos educacionais, comportamento humano, sistemas
-            digitais e projetos com Inteligência Artificial.
+            Estou aberto a conversas sobre educação, jogos educacionais, aplicativos com
+            Inteligência Artificial, palestras e parcerias criativas.
           </p>
         </div>
 
-        {/* 4 Configurable Channels */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {/* Contact Channel Cards */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
           {CONTACT_CHANNELS.map((channel) => {
-            const Icon = CHANNEL_ICONS[channel.id];
+            const cardClasses = `group flex flex-col justify-between rounded-3xl border p-6 text-left transition-all duration-300 ${
+              isLight
+                ? 'border-[#DDD4C5] bg-[#FFFFFF] hover:border-[#C95B00] hover:shadow-md'
+                : 'border-white/15 bg-[#14171F] hover:border-[#F59E0B]'
+            }`;
+
+            const inner = (
+              <>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                        isLight
+                          ? 'bg-[#FAF7F2] text-[#C95B00]'
+                          : 'bg-[#1C212C] text-[#FDBA74]'
+                      }`}
+                    >
+                      <ChannelIcon id={channel.id} />
+                    </div>
+                    <ArrowUpRight
+                      className={`h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
+                        isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
+                      }`}
+                    />
+                  </div>
+
+                  <h3 className="mt-5 font-display text-xl font-bold">{channel.label}</h3>
+                  <p
+                    className={`mt-2 break-words text-[15px] leading-relaxed ${
+                      isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
+                    }`}
+                  >
+                    {channel.subtitle}
+                  </p>
+                </div>
+
+                <span
+                  className={`mt-5 inline-flex items-center gap-1.5 text-sm font-bold ${
+                    channel.href
+                      ? isLight
+                        ? 'text-[#C95B00]'
+                        : 'text-[#FDBA74]'
+                      : isLight
+                        ? 'text-[#1D3557]'
+                        : 'text-[#93C5FD]'
+                  }`}
+                >
+                  {channel.href ? 'Abrir canal' : 'Configurar link'}
+                </span>
+              </>
+            );
 
             if (channel.href) {
+              const isExternal = channel.href.startsWith('http');
               return (
                 <a
                   key={channel.id}
                   href={channel.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group flex flex-col justify-between rounded-3xl border p-6 transition-all hover:-translate-y-1 ${
-                    isLight
-                      ? 'border-[#2B2927]/10 bg-[#FAF0E4] hover:border-[#FF8800]'
-                      : 'border-white/10 bg-[#161B25] hover:border-[#FF8800]'
-                  }`}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className={cardClasses}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF8800]/15 text-[#FF8800]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF8800] group-hover:opacity-100" />
-                  </div>
-                  <div className="mt-5">
-                    <h3 className="font-display text-lg font-bold">{channel.label}</h3>
-                    <p
-                      className={`mt-1 text-xs leading-relaxed ${
-                        isLight ? 'text-[#5E5851]' : 'text-[#A1A7B4]'
-                      }`}
-                    >
-                      {channel.subtitle}
-                    </p>
-                  </div>
+                  {inner}
                 </a>
               );
             }
@@ -110,143 +145,138 @@ export function ContactSection({ themeMode, onScrollTop }: SectionProps) {
               <button
                 key={channel.id}
                 type="button"
-                onClick={() => setSelectedUnconfigured(channel)}
-                className={`group flex flex-col justify-between rounded-3xl border p-6 text-left transition-all hover:-translate-y-1 ${
-                  isLight
-                    ? 'border-[#2B2927]/10 bg-[#FAF0E4] hover:border-[#FF8800]'
-                    : 'border-white/10 bg-[#161B25] hover:border-[#FF8800]'
-                }`}
+                onClick={() => setUnconfiguredChannel(channel)}
+                className={cardClasses}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF8800]/15 text-[#FF8800]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="rounded-full bg-[#FF8800]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#FF8800]">
-                    Configurável
-                  </span>
-                </div>
-                <div className="mt-5">
-                  <h3 className="font-display text-lg font-bold">{channel.label}</h3>
-                  <p
-                    className={`mt-1 text-xs leading-relaxed ${
-                      isLight ? 'text-[#5E5851]' : 'text-[#A1A7B4]'
-                    }`}
-                  >
-                    {channel.subtitle}
-                  </p>
-                </div>
+                {inner}
               </button>
             );
           })}
         </div>
 
-        {/* Centered Scroll-to-Top & Copyright Footer (David Heckhoff rhythm) */}
-        <div className="mt-16 flex flex-col items-center gap-6 border-t border-current/10 pt-10 text-center">
-          <button
-            type="button"
-            onClick={onScrollTop}
-            aria-label="Voltar ao topo"
-            className={`inline-flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition-transform hover:-translate-y-0.5 ${
-              isLight
-                ? 'bg-[#FAF0E4] text-[#2B2927] hover:bg-white'
-                : 'border border-white/15 bg-[#161B25] text-white hover:border-[#FF8800]'
-            }`}
-          >
-            <ArrowUp className="h-5 w-5" />
-          </button>
-
+        {/* Bottom Editorial Footer */}
+        <div
+          className={`mt-16 flex flex-col items-start justify-between gap-6 border-t pt-8 sm:flex-row sm:items-center ${
+            isLight ? 'border-[#D8CEBE]' : 'border-white/15'
+          }`}
+        >
           <div>
-            <p className="font-display text-sm font-bold">{SITE_IDENTITY.name}</p>
-            <p
-              className={`mt-1 text-xs ${
-                isLight ? 'text-[#5E5851]' : 'text-[#94A3B8]'
-              }`}
-            >
-              {SITE_IDENTITY.triad} — {SITE_IDENTITY.positioning}
+            <p className="font-display text-lg font-extrabold tracking-tight">
+              {SITE_IDENTITY.name}
             </p>
             <p
-              className={`mt-3 text-[11px] ${
-                isLight ? 'text-[#6B655E]' : 'text-[#64748B]'
+              className={`mt-1 text-sm leading-relaxed ${
+                isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
               }`}
             >
-              Base 3D e estética inspiradas no portfólio open-source de{' '}
+              {SITE_IDENTITY.positioning}
+            </p>
+            <p
+              className={`mt-2 text-xs font-medium ${
+                isLight ? 'text-[#4B4742]' : 'text-[#CBD5E1]'
+              }`}
+            >
+              Cena 3D de referência adaptada de{' '}
               <a
                 href="https://david-hckh.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-[#FF8800]"
+                className="underline underline-offset-4 hover:text-[#C95B00]"
               >
-                David Heckhoff
+                David Heckhoff (MIT)
               </a>
               .
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={onScrollTop}
+            className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-bold transition-colors ${
+              isLight
+                ? 'border-[#C7B9A5] bg-[#FFFFFF] text-[#1A1918] hover:bg-[#1D3557] hover:text-white'
+                : 'border-white/20 bg-[#14171F] text-[#F3F1EC] hover:bg-[#F59E0B] hover:text-[#14171F]'
+            }`}
+          >
+            <ArrowUp className="h-4 w-4" />
+            <span>Voltar ao topo</span>
+          </button>
         </div>
       </div>
 
-      {/* Modal when channel href is not yet configured */}
-      {selectedUnconfigured && (
+      {/* Configurable Channel Notice Modal */}
+      {unconfiguredChannel && (
         <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedUnconfigured(null)}
+          aria-labelledby="channel-modal-title"
+          onClick={() => setUnconfiguredChannel(null)}
         >
           <div
-            className={`w-full max-w-md rounded-3xl p-6 shadow-2xl ${
-              isLight ? 'bg-[#FAF0E4] text-[#2B2927]' : 'border border-white/10 bg-[#131823] text-[#F4F2ED]'
+            onClick={(event) => event.stopPropagation()}
+            className={`w-full max-w-md rounded-3xl border p-7 shadow-2xl ${
+              isLight
+                ? 'border-[#DDD4C5] bg-[#FAF7F2] text-[#1A1918]'
+                : 'border-white/20 bg-[#1C212C] text-[#F3F1EC]'
             }`}
-            onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-current/10 pb-3">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF8800]">
-                Canal {selectedUnconfigured.label}
-              </span>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
+                    isLight
+                      ? 'bg-[#1D3557]/10 text-[#1D3557]'
+                      : 'bg-[#F59E0B]/15 text-[#FDBA74]'
+                  }`}
+                >
+                  <Settings2 className="h-5 w-5" />
+                </div>
+                <h3 id="channel-modal-title" className="font-display text-xl font-bold">
+                  {unconfiguredChannel.label} configurável
+                </h3>
+              </div>
+
               <button
                 type="button"
-                aria-label="Fechar"
-                onClick={() => setSelectedUnconfigured(null)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-current/10"
+                onClick={() => setUnconfiguredChannel(null)}
+                aria-label="Fechar aviso"
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-full border ${
+                  isLight
+                    ? 'border-[#D8CEBE] bg-[#FFFFFF] text-[#1A1918]'
+                    : 'border-white/20 bg-[#14171F] text-white'
+                }`}
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed opacity-85">
-              Este espaço está pronto para receber seu link real de{' '}
-              <strong>{selectedUnconfigured.label}</strong> sem inventar dados de contato.
-            </p>
-            <p className="mt-2 rounded-xl bg-current/[0.06] p-3 font-mono text-xs">
-              {selectedUnconfigured.placeholderNote}
+            <p
+              className={`mt-4 text-base leading-relaxed ${
+                isLight ? 'text-[#3D3A36]' : 'text-[#E2E8F0]'
+              }`}
+            >
+              Este espaço está pronto para receber seu link real sem dados fictícios. Quando quiser
+              ativá-lo, basta informar o endereço no arquivo de configuração:
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={handleCopyBrief}
-                className="inline-flex items-center gap-2 rounded-full border border-current/20 px-4 py-2 text-xs font-semibold hover:bg-current/5"
-              >
-                {copiedNote ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span>Mensagem modelo copiada</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copiar mensagem de contato</span>
-                  </>
-                )}
-              </button>
+            <p
+              className={`mt-4 rounded-xl border p-3.5 font-mono text-sm ${
+                isLight
+                  ? 'border-[#DDD4C5] bg-[#FFFFFF] text-[#1D3557]'
+                  : 'border-white/15 bg-[#14171F] text-[#FDBA74]'
+              }`}
+            >
+              {unconfiguredChannel.placeholderNote}
+            </p>
 
-              <button
-                type="button"
-                onClick={() => setSelectedUnconfigured(null)}
-                className="rounded-full bg-[#FF8800] px-4 py-2 text-xs font-bold text-white"
-              >
-                Entendi
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setUnconfiguredChannel(null)}
+              className="mt-6 w-full rounded-xl bg-[#C95B00] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#B04F00]"
+            >
+              Entendido
+            </button>
           </div>
         </div>
       )}

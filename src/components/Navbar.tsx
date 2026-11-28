@@ -65,13 +65,13 @@ export function Navbar({
           </span>
         </button>
 
-        {/* Center Warm-Beige Floating Pill Navigation (99% Reference HeaderHome.vue style) */}
+        {/* Center Warm-Beige Floating Pill Navigation */}
         <nav
           aria-label="Navegação principal"
-          className={`hidden items-center gap-1 rounded-full p-[3px] shadow-sm transition-colors xl:flex ${
+          className={`hidden items-center gap-1 rounded-full p-[4px] shadow-sm transition-colors xl:flex ${
             isLight
-              ? 'bg-[#E9DED0] text-[#2B2927]'
-              : 'border border-white/10 bg-[#171C27]/90 text-[#F4F2ED] backdrop-blur-md'
+              ? 'border border-[#1A1918]/10 bg-[#FAF7F2]/95 text-[#1A1918] backdrop-blur-md'
+              : 'border border-white/15 bg-[#1B202C]/95 text-[#F3F1EC] backdrop-blur-md'
           }`}
         >
           {NAV_ITEMS.map((item) => {
@@ -81,12 +81,12 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item)}
-                className={`rounded-full px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] transition-all ${
+                className={`rounded-full px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.08em] transition-all ${
                   isActive
-                    ? 'bg-[#FF8800] text-white shadow-sm'
+                    ? 'bg-[#C95B00] text-white shadow-sm'
                     : isLight
-                      ? 'text-[#2B2927] hover:bg-black/[0.04]'
-                      : 'text-[#CBD5E1] hover:bg-white/[0.06] hover:text-white'
+                      ? 'text-[#1A1918] hover:bg-black/[0.06]'
+                      : 'text-[#E5E7EB] hover:bg-white/[0.08] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -95,12 +95,12 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Top-Right Bright Orange Pill CTA + Circular Controls (exact reference pairing) */}
+        {/* Top-Right Pill CTA + Circular Controls */}
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => handleNavClick(NAV_ITEMS[6])}
-            className="hidden rounded-full bg-[#FF8800] px-5 py-2.5 font-display text-[11px] font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition-all hover:bg-[#EA7A00] active:scale-[0.98] sm:inline-flex"
+            className="hidden rounded-full bg-[#C95B00] px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-sm transition-all hover:bg-[#B04F00] active:scale-[0.98] sm:inline-flex"
           >
             Vamos conversar
           </button>
@@ -112,11 +112,11 @@ export function Navbar({
             aria-label={isLight ? 'Alternar para Estúdio Grafite' : 'Alternar para Estúdio Claro'}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition-colors ${
               isLight
-                ? 'bg-[#E9DED0] text-[#2B2927] hover:bg-[#DFD0BE]'
-                : 'border border-white/15 bg-[#181D29] text-[#F4F2ED] hover:border-white/30'
+                ? 'bg-[#FAF7F2] text-[#1A1918] border border-[#1A1918]/15 hover:bg-[#EFE8DC]'
+                : 'border border-white/20 bg-[#1B202C] text-[#F3F1EC] hover:border-white/40'
             }`}
           >
-            {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-accent" />}
+            {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-[#FDBA74]" />}
           </button>
 
           {canUse3D && (
@@ -127,11 +127,11 @@ export function Navbar({
               aria-label={use3D ? 'Alternar para Modo Leve 2.5D' : 'Ativar Cena 3D'}
               className={`hidden h-10 w-10 items-center justify-center rounded-full shadow-sm transition-colors sm:inline-flex ${
                 isLight
-                  ? 'bg-[#E9DED0] text-[#2B2927] hover:bg-[#DFD0BE]'
-                  : 'border border-white/15 bg-[#181D29] text-[#F4F2ED] hover:border-white/30'
+                  ? 'bg-[#FAF7F2] text-[#1A1918] border border-[#1A1918]/15 hover:bg-[#EFE8DC]'
+                  : 'border border-white/20 bg-[#1B202C] text-[#F3F1EC] hover:border-white/40'
               }`}
             >
-              {use3D ? <Box className="h-4 w-4 text-[#FF8800]" /> : <Layers className="h-4 w-4" />}
+              {use3D ? <Box className="h-4 w-4 text-[#C95B00]" /> : <Layers className="h-4 w-4" />}
             </button>
           )}
 
@@ -142,8 +142,8 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition-colors xl:hidden ${
               isLight
-                ? 'bg-[#E9DED0] text-[#2B2927] hover:bg-[#DFD0BE]'
-                : 'border border-white/15 bg-[#181D29] text-[#F4F2ED]'
+                ? 'bg-[#FAF7F2] text-[#1A1918] border border-[#1A1918]/15 hover:bg-[#EFE8DC]'
+                : 'border border-white/20 bg-[#1B202C] text-[#F3F1EC]'
             }`}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -156,11 +156,11 @@ export function Navbar({
         <div
           className={`mx-5 mt-1 rounded-2xl p-4 shadow-xl xl:hidden ${
             isLight
-              ? 'studio-glass-light text-[#2B2927]'
-              : 'studio-glass text-[#F4F2ED]'
+              ? 'studio-glass-light text-[#1A1918]'
+              : 'studio-glass text-[#F3F1EC]'
           }`}
         >
-          <nav aria-label="Menu móvel" className="grid grid-cols-2 gap-2">
+          <nav aria-label="Menu móvel" className="grid grid-cols-2 gap-2.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -168,12 +168,12 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item)}
-                  className={`rounded-xl px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`rounded-xl px-4 py-3 text-left text-sm font-bold tracking-wide transition-colors ${
                     isActive
-                      ? 'bg-[#FF8800] text-white'
+                      ? 'bg-[#C95B00] text-white'
                       : isLight
-                        ? 'bg-[#2B2927]/[0.05] text-[#2B2927] hover:bg-[#2B2927]/10'
-                        : 'bg-white/[0.05] text-[#A1A7B4] hover:text-white'
+                        ? 'bg-[#1A1918]/[0.06] text-[#1A1918] hover:bg-[#1A1918]/[0.12]'
+                        : 'bg-white/[0.08] text-[#E5E7EB] hover:bg-white/[0.14] hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -189,18 +189,20 @@ export function Navbar({
                 onToggle3D();
                 setMobileOpen(false);
               }}
-              className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-medium ${
-                isLight ? 'bg-[#2B2927]/[0.06] text-[#2B2927]' : 'bg-white/[0.05] text-[#A1A7B4]'
+              className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold ${
+                isLight
+                  ? 'bg-[#1A1918]/[0.08] text-[#1A1918]'
+                  : 'bg-white/[0.08] text-[#E5E7EB]'
               }`}
             >
               {use3D ? (
                 <>
-                  <Layers className="h-3.5 w-3.5" />
+                  <Layers className="h-4 w-4" />
                   <span>Alternar para Modo Leve</span>
                 </>
               ) : (
                 <>
-                  <Box className="h-3.5 w-3.5 text-[#FF8800]" />
+                  <Box className="h-4 w-4 text-[#C95B00]" />
                   <span>Ativar Cena 3D Interativa</span>
                 </>
               )}
