@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
+  Github,
   Instagram,
   Linkedin,
   Mail,
@@ -24,6 +25,8 @@ function ChannelIcon({ id }: { id: ContactChannel['id'] }) {
       return <Mail className="h-6 w-6" />;
     case 'instagram':
       return <Instagram className="h-6 w-6" />;
+    case 'github':
+      return <Github className="h-6 w-6" />;
     case 'linkedin':
       return <Linkedin className="h-6 w-6" />;
   }
@@ -72,7 +75,7 @@ export function ContactSection({ themeMode, onScrollTop }: ContactSectionProps) 
         </div>
 
         {/* Contact Channel Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
           {CONTACT_CHANNELS.map((channel) => {
             const cardClasses = `group flex flex-col justify-between rounded-3xl border p-6 text-left transition-all duration-300 ${
               isLight

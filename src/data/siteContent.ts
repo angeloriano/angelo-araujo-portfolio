@@ -31,7 +31,7 @@ export interface CameraPreset {
 }
 
 export interface ContactChannel {
-  id: 'whatsapp' | 'email' | 'instagram' | 'linkedin';
+  id: 'whatsapp' | 'email' | 'instagram' | 'linkedin' | 'github';
   label: string;
   subtitle: string;
   href: string | null;
@@ -165,6 +165,13 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     subtitle: '@angelinogelinho',
     href: 'https://www.instagram.com/angelinogelinho/',
     placeholderNote: '@angelinogelinho',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    subtitle: 'github.com/angeloriano',
+    href: 'https://github.com/angeloriano',
+    placeholderNote: '@angeloriano',
   },
   {
     id: 'linkedin',
